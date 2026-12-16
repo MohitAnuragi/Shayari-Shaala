@@ -63,7 +63,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private const val DAILY_LIMIT = 5
+private const val DAILY_LIMIT = PreferenceManager.DAILY_FREE_LIMIT
 private const val CONTENTS_PREVIEW = 5
 
 /** Home: diary header, bento grid of features, and the first page of the contents. */

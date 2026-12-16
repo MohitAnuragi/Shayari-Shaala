@@ -3,11 +3,11 @@ package com.shayarishaala.shayarishaala.ui.kalam
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.ai.client.generativeai.type.PromptBlockedException
-import com.google.ai.client.generativeai.type.QuotaExceededException
-import com.google.ai.client.generativeai.type.RequestTimeoutException
-import com.google.ai.client.generativeai.type.ResponseStoppedException
-import com.google.ai.client.generativeai.type.UnsupportedUserLocationException
+import com.google.firebase.ai.type.PromptBlockedException
+import com.google.firebase.ai.type.QuotaExceededException
+import com.google.firebase.ai.type.RequestTimeoutException
+import com.google.firebase.ai.type.ResponseStoppedException
+import com.google.firebase.ai.type.UnsupportedUserLocationException
 import com.shayarishaala.shayarishaala.data.repository.KalamRepository
 import com.shayarishaala.shayarishaala.utils.PreferenceManager
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,7 +86,7 @@ class KalamViewModel(
 
         if (!preferenceManager.canGenerateShayari()) {
             _state.value = _state.value.copy(
-                error = "आज की सीमा (5 शायरी) पूरी हो गई"
+                error = "आज की सीमा (${PreferenceManager.DAILY_FREE_LIMIT} शायरी) पूरी हो गई"
             )
             return
         }

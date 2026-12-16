@@ -1,18 +1,23 @@
 package com.shayarishaala.shayarishaala.data.remote
 
 import android.util.Log
-import com.google.ai.client.generativeai.GenerativeModel
-import com.google.ai.client.generativeai.type.BlockThreshold
-import com.google.ai.client.generativeai.type.HarmCategory
-import com.google.ai.client.generativeai.type.SafetySetting
-import com.google.ai.client.generativeai.type.generationConfig
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.HarmBlockThreshold
+import com.google.firebase.ai.type.HarmCategory
+import com.google.firebase.ai.type.SafetySetting
+import com.google.firebase.ai.type.generationConfig
 
-class GeminiService(apiKey: String) {
-    private val generativeModel = GenerativeModel(
+/**
+ * Calls Gemini through Firebase AI Logic. The Gemini API key lives in Firebase, never in the APK,
+ * and App Check (see ShayariShaalaApp) lets only the genuine app make requests.
+ */
+class GeminiService {
+    private val generativeModel = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
         // Low-cost model ($0.25 in / $1.50 out per 1M tokens), MINIMAL thinking by default.
         // Google shuts this model down on May 7, 2027 (replacement: gemini-3.5-flash-lite).
         modelName = "gemini-3.1-flash-lite",
-        apiKey = apiKey,
         generationConfig = generationConfig {
             temperature = 0.7f
             topP = 0.95f
@@ -22,10 +27,10 @@ class GeminiService(apiKey: String) {
         },
         // Play's AI-generated content policy: the app must not generate offensive content
         safetySettings = listOf(
-            SafetySetting(HarmCategory.HARASSMENT, BlockThreshold.MEDIUM_AND_ABOVE),
-            SafetySetting(HarmCategory.HATE_SPEECH, BlockThreshold.MEDIUM_AND_ABOVE),
-            SafetySetting(HarmCategory.SEXUALLY_EXPLICIT, BlockThreshold.MEDIUM_AND_ABOVE),
-            SafetySetting(HarmCategory.DANGEROUS_CONTENT, BlockThreshold.MEDIUM_AND_ABOVE),
+            SafetySetting(HarmCategory.HARASSMENT, HarmBlockThreshold.MEDIUM_AND_ABOVE),
+            SafetySetting(HarmCategory.HATE_SPEECH, HarmBlockThreshold.MEDIUM_AND_ABOVE),
+            SafetySetting(HarmCategory.SEXUALLY_EXPLICIT, HarmBlockThreshold.MEDIUM_AND_ABOVE),
+            SafetySetting(HarmCategory.DANGEROUS_CONTENT, HarmBlockThreshold.MEDIUM_AND_ABOVE),
         )
     )
 

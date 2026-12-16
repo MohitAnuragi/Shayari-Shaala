@@ -1,6 +1,3 @@
-import java.util.Properties
-import java.io.FileInputStream
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -12,12 +9,6 @@ plugins {
 
 
 
-// Load local.properties
-val localProperties = Properties()
-val localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(FileInputStream(localPropertiesFile))
-}
 
 android {
     namespace = "com.shayarishaala.shayarishaala"
@@ -27,13 +18,12 @@ android {
         applicationId = "com.shayarishaala.shayarishaala"
         minSdk = 24
         targetSdk = 36
-        versionCode = 10
-        versionName = "10.0"
+        versionCode = 12
+        versionName = "11.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
-        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        // No Gemini key in the APK: Kalam AI goes through Firebase AI Logic, guarded by App Check
     }
 
     buildTypes {
@@ -91,11 +81,16 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
-    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
-
     // Crash reporting
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)
+
+    // Kalam AI: Gemini through Firebase AI Logic; the Gemini key stays on Firebase's servers
+    implementation(libs.firebase.ai)
+    // App Check: only the genuine app from Play (Play Integrity) may call Gemini.
+    // Debug builds use the debug provider; its token is allow-listed in the Firebase Console.
+    releaseImplementation(libs.firebase.appcheck.playintegrity)
+    debugImplementation(libs.firebase.appcheck.debug)
 
     // Room Database
     implementation(libs.androidx.room.runtime)

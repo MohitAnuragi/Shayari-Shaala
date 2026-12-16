@@ -70,7 +70,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.shayarishaala.shayarishaala.BuildConfig
 import com.shayarishaala.shayarishaala.Model.Routing.ShayariRoutingItems
 import com.shayarishaala.shayarishaala.data.remote.GeminiService
 import com.shayarishaala.shayarishaala.data.repository.KalamRepository
@@ -100,7 +99,7 @@ import com.shayarishaala.shayarishaala.utils.PreferenceManager
 import com.shayarishaala.shayarishaala.utils.ShareUtils
 import kotlinx.coroutines.delay
 
-private const val DAILY_LIMIT = 5
+private const val DAILY_LIMIT = PreferenceManager.DAILY_FREE_LIMIT
 private const val MAX_PROMPT_LENGTH = 300
 private val QUICK_TOPICS = listOf("इश्क़", "दोस्ती", "बारिश", "माँ", "जुदाई", "हौसला")
 private val REPORT_REASONS = listOf("अपमानजनक", "अश्लील", "हिंसा या नुकसान", "कुछ और")
@@ -113,7 +112,7 @@ fun KalamScreen(navHostController: NavHostController) {
     val preferenceManager = remember { PreferenceManager(context) }
 
     val geminiService = remember {
-        GeminiService(BuildConfig.GEMINI_API_KEY)
+        GeminiService()
     }
 
     val repository = remember {

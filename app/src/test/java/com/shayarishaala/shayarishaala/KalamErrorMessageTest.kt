@@ -1,6 +1,5 @@
 package com.shayarishaala.shayarishaala
 
-import com.google.ai.client.generativeai.type.UnknownException
 import com.shayarishaala.shayarishaala.ui.kalam.kalamErrorMessage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -21,7 +20,8 @@ class KalamErrorMessageTest {
 
     @Test
     fun sdkWrappedOfflineError_isRecognisedFromItsCause() {
-        val wrapped = UnknownException("Something unexpected happened.", UnknownHostException("host"))
+        // Firebase AI wraps network failures in UnknownException (internal constructor), so any wrapper stands in
+        val wrapped = RuntimeException("Something unexpected happened.", UnknownHostException("host"))
         assertEquals(offline, kalamErrorMessage(wrapped))
     }
 

@@ -9,6 +9,9 @@ class PreferenceManager(context: Context) {
         context.getSharedPreferences("kalam_prefs", Context.MODE_PRIVATE)
 
     companion object {
+        /** Free Kalam AI shayaris per day; the single source for every screen and message. */
+        const val DAILY_FREE_LIMIT = 5
+
         private const val GENERATION_COUNT_KEY = "generation_count"
         private const val GENERATION_DATE_KEY = "generation_date"
         private const val FAVORITES_SET_KEY = "favorites_set"
@@ -50,7 +53,7 @@ class PreferenceManager(context: Context) {
     }
 
     fun canGenerateShayari(): Boolean {
-        return getGenerationCount() < 5
+        return getGenerationCount() < DAILY_FREE_LIMIT
     }
 
     fun addFavorite(shayari: String) {

@@ -17,3 +17,10 @@ local.properties
 /playstore/
 /released/
 /app/release/
+
+# App Check debug token: a secret, never commit
+appcheck_debug_token.txt
+
+# Local tooling, not part of the app
+/videos/
+firebase-debug.log
