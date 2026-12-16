@@ -1,4 +1,4 @@
-Effective date: 31 October 2026
+Effective date: 16 December 2026
 
 This privacy policy explains how the Shayari Shaala Android app ("the app") handles your data. The app is developed by Mohit Anuragi.
 
@@ -6,7 +6,9 @@ This privacy policy explains how the Shayari Shaala Android app ("the app") hand
 There is no account or sign-in. The app shows no ads, does not use your location, and does not sell your data. Your favourites stay on your phone. Data leaves your phone only when you use Kalam AI, when you report a shayari, or when crash reports are sent.
 
 ## Data that leaves your phone
-Kalam AI text. When you tap the generate button, the topic you typed is sent over an encrypted connection to the Google Gemini API, and Google returns the shayari. This happens only after you accept the notice shown in the app. Do not type names, phone numbers or other personal information. Google processes this data under the Gemini API terms for paid services: it does not use these prompts or responses to improve its products, and it logs them for a limited period to detect violations of its policies. The developer does not receive or store your prompts.
+Kalam AI text. When you tap the generate button, the topic you typed is sent over an encrypted connection to the Google Gemini API through Google Firebase AI Logic, and Google returns the shayari. This happens only after you accept the notice shown in the app. Do not type names, phone numbers or other personal information. Google processes this data under the Gemini API terms for paid services: it does not use these prompts or responses to improve its products, and it logs them for a limited period to detect violations of its policies. The developer does not receive or store your prompts.
+
+App verification. Before Kalam AI sends a request, the app uses Google Firebase App Check with the Google Play Integrity API to confirm that it is the genuine app installed from Google Play on a genuine Android device. For this check, Google receives information about the app (its package name, version and signing certificate) and integrity signals about the device and the app's Google Play installation. It is used only to block misuse of Kalam AI, and the developer receives no data that identifies you.
 
 Crash reports. Google Firebase Crashlytics sends technical data so that crashes can be fixed: crash time, stack traces and error messages, app version, Android version, device model, processor type, memory and disk space, whether the device is rooted, and random identifiers for the app installation and session (including the Firebase installation ID). You can turn this off under "Crash reports" on the Privacy Policy screen. The change takes effect the next time the app is opened.
 
@@ -16,7 +18,7 @@ Reports. If you report a Kalam AI shayari, the text of that shayari and the reas
 Saved favourites, the daily Kalam AI counter and your privacy choices are stored only in the app's private storage. Images you save from Studio go to your phone's gallery. Images you share are kept briefly in the app's temporary storage. If Android backup is on for your Google account, Android may include the app's favourites and settings in your own device backup.
 
 ## How data is shared
-Data is shared only with the service providers above (Google Gemini API and Google Firebase) for the purposes described in this policy. The developer does not sell your data or use it for advertising. When you share a shayari or image, it goes to the app you choose, and that app's own policy applies.
+Data is shared only with the service providers above (Google Gemini API, Google Firebase and Google Play services) for the purposes described in this policy. The developer does not sell your data or use it for advertising. When you share a shayari or image, it goes to the app you choose, and that app's own policy applies.
 
 ## Security
 Data sent by the app travels over encrypted HTTPS connections. Data on your phone is kept in the app's private storage, which other apps cannot read.
